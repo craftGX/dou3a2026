@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <title>Journal de dou‘a</title>
+    <style>
+      :root {
+        /* Palette inspirée de l'image verte + bleu */
+        --green-strong: #27ae60;
+        --green-soft: #a3d977;
+        --green-mid: #5fc276;
+        --green-pale: #b7f1b0;
+        --blue-soft: #b7d9f2;
+
+        --bg: #f3faf5;
+        --surface: #ffffff;
+        --surface-soft: #eef8f1;
+        --border: #d3e6d5;
+        --border-strong: #a7c8a9;
+        --primary: var(--green-strong);
+        --primary-soft: var(--green-pale);
+        --muted: #7a8b7f;
+        --danger: #e11d48;
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+        --shadow-card: 0 12px 30px rgba(15, 23, 42, 0.06);
+        --shadow-soft: 0 2px 6px rgba(15, 23, 42, 0.03);
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "SF Pro Text",
+          "Segoe UI",
+          sans-serif;
+        background: var(--bg);
+        display: flex;
+        justify-content: center;
+        color: #053018;
+      }
+
+      .phone-shell {
+        width: 100%;
+        max-width: 430px;
+        min-height: 100vh;
+        background: #f6fbf8;
+        padding: 10px 10px 18px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* header haut type profil */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 4px 10px;
+      }
+
+      .top-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--green-mid), var(--green-soft));
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #f6fbf8;
+      }
+
+      .user-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .user-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #053018;
+      }
+
+      .user-sub {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .top-icons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #7a8b7f;
+        font-size: 18px;
+      }
+
+      /* onglets */
+      .tabs {
+        display: flex;
+        background: var(--surface-soft);
+        border-radius: 999px;
+        padding: 4px;
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+      }
+
+      .tab {
+        flex: 1;
+        text-align: center;
+        padding: 7px 0;
+        font-size: 12px;
+        color: #7a8b7f;
+        border-radius: 999px;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+
+      .tab.active {
+        background: #ffffff;
+        color: #053018;
+        box-shadow: var(--shadow-soft);
+      }
+
+      /* section liste */
+      .section {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--border);
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #053018;
+      }
+
+      .section-sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .section-header-block {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .btn-text {
+        border: none;
+        background: none;
+        padding: 4px 2px;
+        font-size: 11px;
+        color: #7a8b7f;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+      }
+
+      .btn-text span.icon {
+        font-size: 13px;
+      }
+
+      .filters-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .chip {
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 11px;
+        border: 1px solid var(--border);
+        background: #f0faf3;
+        color: #35654d;
+        cursor: pointer;
+      }
+
+      .chip.active {
+        background: var(--green-strong);
+        color: #f0fff8;
+        border-color: var(--green-strong);
+      }
+
+      .search-input {
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        padding: 6px 10px;
+        font-size: 11px;
+        color: #053018;
+        width: 120px;
+      }
+
+      .notes-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 45vh;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      .note-card {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: linear-gradient(135deg, #ffffff, var(--blue-soft));
+        padding: 8px 10px;
+        box-shadow: var(--shadow-soft);
+        position: relative;
+      }
+
+      .note-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 4px;
+      }
+
+      .note-date {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #567865;
+      }
+
+      .note-cat {
+        font-size: 10px;
+        color: #35654d;
+        border-radius: 999px;
+        padding: 3px 7px;
+        background: var(--green-pale);
+      }
+
+      .note-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #053018;
+        margin-bottom: 4px;
+      }
+
+      .note-preview {
+        font-size: 11px;
+        color: #396452;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .note-actions {
+        margin-top: 6px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+
+      .note-btn {
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: #f0faf3;
+        font-size: 10px;
+        padding: 4px 7px;
+        color: #35654d;
+        cursor: pointer;
+      }
+
+      .note-btn.delete {
+        border-color: #fecaca;
+        background: #fff1f2;
+        color: var(--danger);
+      }
+
+      .favorite-star {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        font-size: 14px;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.8);
+        text-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+      }
+
+      .favorite-star.active {
+        color: #facc15;
+      }
+
+      .empty {
+        font-size: 11px;
+        color: #9ca3af;
+        padding: 6px 2px 2px;
+      }
+
+      /* panneau détail / formulaire */
+      .detail-section {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--border);
+        padding: 14px 14px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .detail-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 4px;
+      }
+
+      .detail-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: #053018;
+      }
+
+      .detail-meta {
+        font-size: 11px;
+        color: #6b8b77;
+      }
+
+      .field-label {
+        font-size: 11px;
+        color: #6b8b77;
+        margin-bottom: 3px;
+      }
+
+      .field-label span {
+        color: var(--green-strong);
+        margin-left: 4px;
+        font-size: 10px;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: #ffffff;
+        font-family: inherit;
+        font-size: 13px;
+        padding: 7px 9px;
+        outline: none;
+        color: #053018;
+      }
+
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--green-strong);
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .row > * {
+        flex: 1;
+      }
+
+      .primary-btn {
+        margin-top: 4px;
+        width: 100%;
+        border-radius: 999px;
+        border: none;
+        background: var(--green-strong);
+        color: #f0fff8;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        box-shadow: 0 12px 20px rgba(39, 174, 96, 0.35);
+      }
+
+      .primary-btn:active {
+        transform: translateY(1px);
+        box-shadow: 0 6px 14px rgba(39, 174, 96, 0.35);
+      }
+
+      .primary-btn span.icon {
+        font-size: 16px;
+      }
+
+      .footer {
+        margin-top: 8px;
+        font-size: 10px;
+        text-align: center;
+        color: #7a8b7f;
+      }
+
+      .footer strong {
+        color: #4b5c50;
+      }
+
+      /* vue catégories simple */
+      .categories-view {
+        display: none;
+        font-size: 12px;
+        color: #35654d;
+        margin-top: 6px;
+      }
+
+      .categories-view ul {
+        margin: 4px 0 0;
+        padding-left: 16px;
+      }
+
+      .categories-view li {
+        margin-bottom: 3px;
+      }
+
+      .export-import-row {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .export-import-row button,
+      .export-import-row label {
+        flex: 1;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: #f0faf3;
+        font-size: 10px;
+        padding: 6px 8px;
+        color: #35654d;
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .export-import-row input {
+        display: none;
+      }
+
+      @media (min-width: 640px) {
+        .phone-shell {
+          padding-top: 18px;
+        }
+        .notes-list {
+          max-height: 50vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone-shell">
+      <!-- barre haute -->
+      <header class="top-bar">
+        <div class="top-user">
+          <div class="avatar">D</div>
+          <div class="user-meta">
+            <div class="user-name">Journal de dou‘a</div>
+            <div class="user-sub">Carnet personnel d’invocations</div>
+          </div>
+        </div>
+        <div class="top-icons">
+          <span>🔍</span>
+          <span>⋯</span>
+        </div>
+      </header>
+
+      <!-- onglets -->
+      <div class="tabs" id="tabs">
+        <div class="tab active" data-tab="all">Toutes les dou‘a</div>
+        <div class="tab" data-tab="categories">Catégories</div>
+      </div>
+
+      <!-- liste de dou'a -->
+      <section class="section" id="listSection">
+        <div class="section-header">
+          <div class="section-header-block">
+            <div class="section-title">Mes dou‘a</div>
+            <div class="section-sub" id="summary">Aucune dou‘a pour l’instant.</div>
+          </div>
+          <button type="button" class="btn-text" id="clearAllBtn">
+            <span class="icon">🗑</span>
+            <span>Tout effacer</span>
+          </button>
+        </div>
+
+        <div class="filters-row">
+          <div class="chip-row" id="filterChips">
+            <button class="chip active" data-filter="all">Toutes</button>
+            <button class="chip" data-filter="favorites">Favoris</button>
+            <button class="chip" data-filter="santé">Santé</button>
+            <button class="chip" data-filter="travail">Travail</button>
+            <button class="chip" data-filter="famille">Famille</button>
+            <button class="chip" data-filter="spirituel">Spirituel</button>
+            <button class="chip" data-filter="autre">Autre</button>
+          </div>
+          <input type="search" class="search-input" id="search" placeholder="Rechercher" />
+        </div>
+
+        <div class="notes-list" id="duaList"></div>
+        <div class="empty" id="emptyState">
+          Commence par écrire une première dou‘a que tu veux garder en mémoire.
+        </div>
+
+        <!-- vue catégories simple -->
+        <div class="categories-view" id="categoriesView">
+          <div><strong>Résumé par catégories :</strong></div>
+          <ul id="categoriesStats"></ul>
+        </div>
+
+        <!-- export / import -->
+        <div class="export-import-row">
+          <button type="button" id="exportBtn">Exporter (.json)</button>
+          <label for="importFile"
+            >Importer (.json)
+            <input type="file" id="importFile" accept="application/json" />
+          </label>
+        </div>
+      </section>
+
+      <!-- panneau détail / formulaire -->
+      <section class="detail-section" id="detailSection">
+        <div class="detail-header">
+          <div>
+            <div class="detail-title" id="detailTitle">Nouvelle dou‘a</div>
+            <div class="detail-meta" id="detailMeta">Ajoute ou modifie ton invocation.</div>
+          </div>
+          <button type="button" class="btn-text" id="cancelEditBtn" style="display: none">
+            <span class="icon">↺</span>
+            <span>Annuler</span>
+          </button>
+        </div>
+
+        <form id="duaForm">
+          <div>
+            <div class="field-label">Catégorie <span>obligatoire</span></div>
+            <select id="category" name="category">
+              <option value="">Choisir une catégorie…</option>
+              <option value="santé">Santé</option>
+              <option value="travail">Travail</option>
+              <option value="famille">Famille</option>
+              <option value="spirituel">Spirituel</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="field-label">Titre (optionnel)</div>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              maxlength="80"
+              placeholder="Ex. Pour mes parents, pour un examen…"
+            />
+          </div>
+
+          <div>
+            <div class="field-label">Texte de la dou‘a <span>min. 5 caractères</span></div>
+            <textarea
+              id="content"
+              name="content"
+              placeholder="Écris ici ton invocation, en français ou en arabe…"
+            ></textarea>
+          </div>
+
+          <div class="row">
+            <div>
+              <div class="field-label">Date</div>
+              <input type="date" id="date" name="date" />
+            </div>
+            <div>
+              <div class="field-label">Moment</div>
+              <select id="moment" name="moment">
+                <option value="non précisé">Non précisé</option>
+                <option value="matin">Matin</option>
+                <option value="après-midi">Après-midi</option>
+                <option value="soir">Soir</option>
+                <option value="nuit">Nuit</option>
+                <option value="après la prière">Après la prière</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">
+            <span class="icon">＋</span>
+            <span id="submitLabel">Enregistrer la dou‘a</span>
+          </button>
+        </form>
+      </section>
+
+      <div class="footer">
+        <strong>Rappel :</strong> relis régulièrement tes invocations pour les ancrer dans ton cœur.
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "journal_dua_entries_v4";
+
+        const form = document.getElementById("duaForm");
+        const categoryInput = document.getElementById("category");
+        const titleInput = document.getElementById("title");
+        const contentInput = document.getElementById("content");
+        const dateInput = document.getElementById("date");
+        const momentSelect = document.getElementById("moment");
+        const submitLabel = document.getElementById("submitLabel");
+        const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+        const listEl = document.getElementById("duaList");
+        const emptyState = document.getElementById("emptyState");
+        const summary = document.getElementById("summary");
+        const searchInput = document.getElementById("search");
+        const clearAllBtn = document.getElementById("clearAllBtn");
+        const filterChips = document.getElementById("filterChips");
+        const detailTitle = document.getElementById("detailTitle");
+        const detailMeta = document.getElementById("detailMeta");
+
+        const tabs = document.getElementById("tabs");
+        const listSection = document.getElementById("listSection");
+        const detailSection = document.getElementById("detailSection");
+        const categoriesView = document.getElementById("categoriesView");
+        const categoriesStats = document.getElementById("categoriesStats");
+
+        const exportBtn = document.getElementById("exportBtn");
+        const importFile = document.getElementById("importFile");
+
+        let entries = [];
+        let editingId = null;
+        let currentFilter = "all";
+
+        function todayISO() {
+          const d = new Date();
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, "0");
+          const day = String(d.getDate()).padStart(2, "0");
+          return y + "-" + m + "-" + day;
+        }
+
+        dateInput.value = todayISO();
+
+        function loadEntries() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            entries = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(entries)) entries = [];
+          } catch {
+            entries = [];
+          }
+        }
+
+        function saveEntries() {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        }
+
+        function humanCategory(cat) {
+          switch (cat) {
+            case "santé":
+              return "Santé";
+            case "travail":
+              return "Travail";
+            case "famille":
+              return "Famille";
+            case "spirituel":
+              return "Spirituel";
+            case "autre":
+              return "Autre";
+            default:
+              return "Non classé";
+          }
+        }
+
+        function formatDate(dateStr) {
+          if (!dateStr) return "Sans date";
+          const parts = dateStr.split("-");
+          if (parts.length !== 3) return dateStr;
+          const mois = [
+            "JAN",
+            "FÉV",
+            "MAR",
+            "AVR",
+            "MAI",
+            "JUI",
+            "JUL",
+            "AOÛ",
+            "SEP",
+            "OCT",
+            "NOV",
+            "DÉC",
+          ];
+          return parts[2] + " " + mois[parseInt(parts[1], 10) - 1];
+        }
+
+        function computeStats() {
+          const stats = {
+            total: entries.length,
+            today: entries.filter((e) => e.date === todayISO()).length,
+            byCategory: {},
+          };
+          entries.forEach((e) => {
+            const cat = e.category || "non";
+            stats.byCategory[cat] = (stats.byCategory[cat] || 0) + 1;
+          });
+          return stats;
+        }
+
+        function renderCategoriesStats() {
+          const s = computeStats();
+          categoriesStats.innerHTML = "";
+          Object.keys(s.byCategory).forEach((catKey) => {
+            const li = document.createElement("li");
+            li.textContent = humanCategory(catKey) + " : " + s.byCategory[catKey] + " dou‘a";
+            categoriesStats.appendChild(li);
+          });
+          if (Object.keys(s.byCategory).length === 0) {
+            const li = document.createElement("li");
+            li.textContent = "Aucune dou‘a enregistrée.";
+            categoriesStats.appendChild(li);
+          }
+        }
+
+        function render() {
+          const term = searchInput.value.trim().toLowerCase();
+          const filtered = entries
+            .slice()
+            .sort((a, b) => {
+              // favoris d'abord
+              if (a.favorite && !b.favorite) return -1;
+              if (!a.favorite && b.favorite) return 1;
+              return (a.date || "").localeCompare(b.date || "") * -1 || b.createdAt - a.createdAt;
+            })
+            .filter((e) => {
+              if (currentFilter === "favorites" && !e.favorite) return false;
+              if (
+                currentFilter !== "all" &&
+                currentFilter !== "favorites" &&
+                e.category !== currentFilter
+              )
+                return false;
+              if (!term) return true;
+              const hay = (
+                (e.title || "") +
+                " " +
+                (e.content || "") +
+                " " +
+                (e.category || "")
+              ).toLowerCase();
+              return hay.includes(term);
+            });
+
+          listEl.innerHTML = "";
+          if (filtered.length === 0) {
+            emptyState.style.display = "block";
+          } else {
+            emptyState.style.display = "none";
+          }
+
+          filtered.forEach((e) => {
+            const card = document.createElement("article");
+            card.className = "note-card";
+
+            const star = document.createElement("div");
+            star.className = "favorite-star" + (e.favorite ? " active" : "");
+            star.textContent = e.favorite ? "★" : "☆";
+            star.addEventListener("click", () => toggleFavorite(e.id));
+
+            const top = document.createElement("div");
+            top.className = "note-top";
+
+            const dateEl = document.createElement("div");
+            dateEl.className = "note-date";
+            dateEl.textContent = formatDate(e.date);
+
+            const catEl = document.createElement("div");
+            catEl.className = "note-cat";
+            catEl.textContent = humanCategory(e.category);
+
+            top.appendChild(dateEl);
+            top.appendChild(catEl);
+
+            const titleEl = document.createElement("div");
+            titleEl.className = "note-title";
+            titleEl.textContent = e.title || "Dou‘a sans titre";
+
+            const preview = document.createElement("div");
+            preview.className = "note-preview";
+            preview.textContent = e.content;
+
+            const actions = document.createElement("div");
+            actions.className = "note-actions";
+
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "note-btn";
+            editBtn.textContent = "Modifier";
+            editBtn.addEventListener("click", () => startEdit(e.id));
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "note-btn delete";
+            delBtn.textContent = "Supprimer";
+            delBtn.addEventListener("click", () => deleteEntry(e.id));
+
+            actions.appendChild(editBtn);
+            actions.appendChild(delBtn);
+
+            card.appendChild(star);
+            card.appendChild(top);
+            card.appendChild(titleEl);
+            card.appendChild(preview);
+            card.appendChild(actions);
+
+            listEl.appendChild(card);
+          });
+
+          const stats = computeStats();
+          if (entries.length === 0) {
+            summary.textContent = "Aucune dou‘a pour l’instant.";
+          } else {
+            summary.textContent =
+              stats.total +
+              " dou‘a" +
+              (stats.total > 1 ? "s" : "") +
+              " • " +
+              (stats.today > 0 ? stats.today + " aujourd’hui" : "aucune pour aujourd’hui");
+          }
+          renderCategoriesStats();
+        }
+
+        function clearForm() {
+          editingId = null;
+          submitLabel.textContent = "Enregistrer la dou‘a";
+          detailTitle.textContent = "Nouvelle dou‘a";
+          detailMeta.textContent = "Ajoute ou modifie ton invocation.";
+          cancelEditBtn.style.display = "none";
+          categoryInput.value = "";
+          titleInput.value = "";
+          contentInput.value = "";
+          dateInput.value = todayISO();
+          momentSelect.value = "non précisé";
+        }
+
+        function startEdit(id) {
+          const entry = entries.find((e) => e.id === id);
+          if (!entry) return;
+          editingId = id;
+          submitLabel.textContent = "Mettre à jour la dou‘a";
+          detailTitle.textContent = "Modifier la dou‘a";
+          detailMeta.textContent = "Tu peux ajuster le texte ou la catégorie.";
+          cancelEditBtn.style.display = "inline-flex";
+
+          categoryInput.value = entry.category || "";
+          titleInput.value = entry.title || "";
+          contentInput.value = entry.content || "";
+          dateInput.value = entry.date || todayISO();
+          momentSelect.value = entry.moment || "non précisé";
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function deleteEntry(id) {
+          if (!confirm("Supprimer cette dou‘a ?")) return;
+          entries = entries.filter((e) => e.id !== id);
+          saveEntries();
+          if (editingId === id) clearForm();
+          render();
+        }
+
+        function toggleFavorite(id) {
+          const entry = entries.find((e) => e.id === id);
+          if (!entry) return;
+          entry.favorite = !entry.favorite;
+          entry.updatedAt = Date.now();
+          saveEntries();
+          render();
+        }
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const category = categoryInput.value.trim();
+          const title = titleInput.value.trim();
+          const content = contentInput.value.trim();
+          const date = dateInput.value || todayISO();
+          const moment = momentSelect.value;
+
+          if (!category) {
+            alert("Choisis une catégorie.");
+            return;
+          }
+          if (content.length < 5) {
+            alert("Texte trop court (min. 5 caractères).");
+            return;
+          }
+
+          if (editingId) {
+            const idx = entries.findIndex((e) => e.id === editingId);
+            if (idx !== -1) {
+              entries[idx] = {
+                ...entries[idx],
+                category,
+                title,
+                content,
+                date,
+                moment,
+                updatedAt: Date.now(),
+              };
+            }
+          } else {
+            entries.push({
+              id: Date.now().toString(36) + Math.random().toString(16).slice(2),
+              category,
+              title,
+              content,
+              date,
+              moment,
+              favorite: false,
+              createdAt: Date.now(),
+            });
+          }
+
+          saveEntries();
+          clearForm();
+          render();
+        });
+
+        searchInput.addEventListener("input", render);
+
+        clearAllBtn.addEventListener("click", () => {
+          if (entries.length === 0) return;
+          if (!confirm("Effacer tout le journal de dou‘a ?")) return;
+          entries = [];
+          saveEntries();
+          clearForm();
+          render();
+        });
+
+        filterChips.addEventListener("click", (e) => {
+          const chip = e.target.closest(".chip");
+          if (!chip) return;
+          const value = chip.dataset.filter;
+          currentFilter = value;
+          filterChips
+            .querySelectorAll(".chip")
+            .forEach((c) => c.classList.toggle("active", c === chip));
+          render();
+        });
+
+        cancelEditBtn.addEventListener("click", clearForm);
+
+        /* onglets : all / catégories */
+        tabs.addEventListener("click", (e) => {
+          const tab = e.target.closest(".tab");
+          if (!tab) return;
+          tabs.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+
+          const id = tab.dataset.tab;
+          if (id === "all") {
+            detailSection.style.display = "";
+            categoriesView.style.display = "none";
+          } else {
+            detailSection.style.display = "none";
+            categoriesView.style.display = "block";
+          }
+        });
+
+        /* export JSON */
+        exportBtn.addEventListener("click", () => {
+          const dataStr = JSON.stringify(entries, null, 2);
+          const blob = new Blob([dataStr], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "journal_doua_backup.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        /* import JSON */
+        importFile.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            try {
+              const imported = JSON.parse(evt.target.result);
+              if (!Array.isArray(imported)) {
+                alert("Fichier invalide.");
+                return;
+              }
+              if (!confirm("Remplacer ton carnet actuel par ce fichier ?")) return;
+              entries = imported;
+              saveEntries();
+              clearForm();
+              render();
+            } catch (err) {
+              alert("Impossible de lire ce fichier JSON.");
+            }
+          };
+          reader.readAsText(file);
+          importFile.value = "";
+        });
+
+        loadEntries();
+        render();
+      })();
+    </script>
+  </body>
+</html>
